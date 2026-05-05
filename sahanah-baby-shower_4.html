@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahanah Suhail — Baby Shower Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1A0A0F;
+  --bg2:#200D14;
+  --bg3:#2A1018;
+  --rose:#B5626A;
+  --rose-light:#E8A0A8;
+  --rose-pale:#F5D0D4;
+  --gold:#C9842A;
+  --gold-light:#E8A84B;
+  --blush:#F0C0C8;
+  --blush-deep:#D4889A;
+  --ivory:#FDF0F2;
+  --ivory-dark:#F0DDE0;
+  --cream:#FAF0F2;
+  --copper:#B87333;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ivory);font-family:'Cormorant Garamond',serif;overflow-x:hidden}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:#0D0508;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:opacity 1s ease,visibility 1s ease}
+#loader.done{opacity:0;visibility:hidden}
+.loader-bismillah{font-family:'Amiri',serif;font-size:28px;color:var(--rose-light);opacity:0;animation:loaderFade 1s ease .3s forwards}
+@keyframes loaderFade{to{opacity:1}}
+.loader-petals{display:flex;gap:8px;align-items:center}
+.lpetal{width:8px;height:14px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:var(--blush-deep);opacity:0;animation:petalPop .5s ease forwards}
+.lpetal:nth-child(1){animation-delay:.5s}.lpetal:nth-child(2){animation-delay:.65s;transform:rotate(30deg)}.lpetal:nth-child(3){animation-delay:.8s;transform:rotate(60deg)}.lpetal:nth-child(4){animation-delay:.95s;transform:rotate(90deg)}.lpetal:nth-child(5){animation-delay:1.1s;transform:rotate(120deg)}
+@keyframes petalPop{to{opacity:.8}}
+.loader-bar-wrap{width:180px;height:.5px;background:rgba(181,98,106,.2)}
+.loader-bar{height:.5px;background:linear-gradient(90deg,var(--rose),var(--rose-light));width:0;animation:loaderBar 2s ease .4s forwards}
+@keyframes loaderBar{to{width:100%}}
+.loader-text{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(181,98,106,.5);opacity:0;animation:loaderFade 1s ease .6s forwards}
+
+/* ── SCROLL PROGRESS ── */
+#progress-bar{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--rose),var(--rose-light),var(--blush));z-index:9999;transition:width .08s}
+
+/* ── MUSIC BTN ── */
+#music-btn{position:fixed;top:1.2rem;right:1.4rem;z-index:9998;background:rgba(26,10,15,.9);border:1px solid rgba(181,98,106,.4);color:var(--rose-light);font-family:'Jost',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;cursor:pointer;border-radius:2px;backdrop-filter:blur(10px);transition:all .3s;animation:rosePulse 3s ease-in-out infinite}
+@keyframes rosePulse{0%,100%{box-shadow:0 0 0 0 rgba(181,98,106,0)}50%{box-shadow:0 0 14px rgba(181,98,106,.2)}}
+#music-btn:hover{background:rgba(181,98,106,.18);transform:scale(1.05)}
+
+/* ── HERO ── */
+#hero{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#0A0306 0%,#12060A 18%,#1A0A0F 45%,#200D14 70%,var(--bg) 100%)}
+
+/* Petal rain */
+.petal-fall{position:absolute;pointer-events:none;animation:petalFall var(--pf,8s) linear infinite;opacity:0;top:-40px}
+@keyframes petalFall{0%{opacity:0;transform:translateY(-40px) rotate(0deg) translateX(0)}10%{opacity:.7}90%{opacity:.4}100%{opacity:0;transform:translateY(105vh) rotate(720deg) translateX(var(--px,30px))}}
+
+/* Floating roses */
+.float-rose{position:absolute;pointer-events:none;animation:roseFloat var(--rf,12s) ease-in-out infinite alternate;opacity:.15}
+@keyframes roseFloat{0%{transform:translateY(0) rotate(-5deg) scale(1)}100%{transform:translateY(-25px) rotate(8deg) scale(1.05)}}
+
+/* Soft mist layers */
+.mist{position:absolute;width:120%;height:40%;pointer-events:none;opacity:.06;animation:mistDrift var(--md,20s) ease-in-out infinite alternate;border-radius:50%}
+@keyframes mistDrift{0%{transform:translateX(-5%) translateY(0)}100%{transform:translateX(5%) translateY(-15px)}}
+
+/* Lanterns */
+.lantern-wrap{position:absolute;pointer-events:none;will-change:transform}
+.lantern-glow-rose{filter:drop-shadow(0 0 14px rgba(181,98,106,.8)) drop-shadow(0 0 28px rgba(181,98,106,.35)) drop-shadow(0 0 44px rgba(181,98,106,.12))}
+.lantern-inner-rose{animation:roseLanternPulse 2.2s ease-in-out infinite alternate}
+@keyframes roseLanternPulse{0%{opacity:.15}100%{opacity:.75}}
+.lantern-string{animation:stringSwing 4.5s ease-in-out infinite alternate;transform-origin:top center}
+@keyframes stringSwing{0%{transform:rotate(-9deg)}100%{transform:rotate(9deg)}}
+
+/* Mosque adapted */
+#mosque-svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(920px,100%);opacity:0;animation:mosqueFadeIn 2.2s ease 2.5s forwards}
+@keyframes mosqueFadeIn{0%{opacity:0;transform:translateX(-50%) translateY(40px)}100%{opacity:.88;transform:translateX(-50%) translateY(0)}}
+.crescent-bob{animation:crescentBob 3.5s ease-in-out infinite alternate}
+@keyframes crescentBob{0%{transform:translateY(0)}100%{transform:translateY(-5px)}}
+.dome-glow-rose{animation:domeRosePulse 5s ease-in-out infinite alternate}
+@keyframes domeRosePulse{0%{filter:drop-shadow(0 0 4px rgba(181,98,106,.0))}100%{filter:drop-shadow(0 0 22px rgba(181,98,106,.45))}}
+.lantern-svg-swing{transform-origin:50% 0;animation:svgLanternSwing 3.2s ease-in-out infinite alternate}
+@keyframes svgLanternSwing{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
+
+/* Light beams */
+.light-beam{position:absolute;bottom:0;width:3px;pointer-events:none;animation:beamPulse 4s ease-in-out infinite alternate}
+@keyframes beamPulse{0%{opacity:0;transform:scaleY(.4)}100%{opacity:1;transform:scaleY(1)}}
+
+/* Hero text */
+.hero-content{position:relative;z-index:10;text-align:center;padding:2rem 1rem;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.bismillah{font-family:'Amiri',serif;font-size:clamp(22px,4vw,44px);color:var(--rose-light);letter-spacing:4px;opacity:0;animation:bismillahReveal 1.5s ease 2.8s forwards,rosePulseTxt 3s ease-in-out 5s infinite alternate}
+@keyframes bismillahReveal{0%{opacity:0;transform:translateY(-20px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rosePulseTxt{0%{text-shadow:0 0 20px rgba(181,98,106,.3)}100%{text-shadow:0 0 60px rgba(232,160,168,1),0 0 100px rgba(181,98,106,.4)}}
+.hero-sub{font-family:'Jost',sans-serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:rgba(181,98,106,.7);opacity:0;animation:fadeSlideUp .9s ease 3.4s forwards}
+.hero-title{font-family:'Cinzel Decorative',serif;font-size:clamp(28px,6vw,72px);font-weight:400;color:var(--ivory);line-height:1.15;text-shadow:0 2px 40px rgba(0,0,0,.8);opacity:0;animation:fadeSlideUp 1s ease 3.8s forwards}
+.hero-name{font-family:'Cinzel Decorative',serif;font-size:clamp(18px,3.5vw,40px);font-weight:400;color:var(--rose-light);letter-spacing:2px;opacity:0;animation:fadeSlideUp 1s ease 4.2s forwards}
+.hero-date{font-family:'Amiri',serif;font-size:clamp(14px,2vw,20px);color:var(--ivory-dark);letter-spacing:3px;opacity:0;animation:fadeSlideUp .8s ease 4.6s forwards}
+.hero-divider{width:0;height:.5px;background:linear-gradient(90deg,transparent,rgba(181,98,106,.6),transparent);margin:.5rem auto;animation:expandLine 1.2s ease 5s forwards}
+@keyframes expandLine{to{width:140px}}
+@keyframes fadeSlideUp{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:translateY(0)}}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fadeIn .8s ease 6s forwards,bounce 2s ease-in-out 7s infinite}
+.scroll-hint span{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--rose)}
+.scroll-arrow{width:1px;height:40px;background:linear-gradient(180deg,transparent,var(--rose));margin:0 auto}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+@keyframes fadeIn{to{opacity:.55}}
+
+/* ── DIVIDERS ── */
+.islamic-divider{display:flex;align-items:center;justify-content:center;gap:1.5rem;padding:2.5rem 1rem;width:100%;overflow:hidden}
+.divider-line{flex:1;max-width:200px;height:.5px;background:linear-gradient(90deg,transparent,var(--rose),transparent);transform:scaleX(0);transition:transform 1.4s cubic-bezier(.25,.46,.45,.94)}
+.divider-line.visible{transform:scaleX(1)}
+.divider-star{width:48px;height:48px;flex-shrink:0;animation:rotateStar 25s linear infinite}
+@keyframes rotateStar{to{transform:rotate(360deg)}}
+
+/* ── SECTIONS ── */
+.section{padding:5rem 1.5rem;max-width:900px;margin:0 auto}
+.section-label{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:rgba(181,98,106,.7);text-align:center;margin-bottom:1rem}
+.section-title{font-family:'Cinzel Decorative',serif;font-size:clamp(18px,3vw,32px);font-weight:400;color:var(--rose-light);text-align:center;margin-bottom:2.5rem}
+
+/* Reveals */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.25,.46,.45,.94),transform 1s cubic-bezier(.25,.46,.45,.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 1s ease,transform 1s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity 1s ease,transform 1s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.85);transition:opacity .9s ease,transform .9s ease}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.reveal-delay-1{transition-delay:.15s}.reveal-delay-2{transition-delay:.3s}.reveal-delay-3{transition-delay:.45s}.reveal-delay-4{transition-delay:.6s}
+
+/* ── BLESSING ── */
+#blessing{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.dua-box{background:rgba(181,98,106,.05);border:1px solid rgba(181,98,106,.2);border-radius:2px;padding:2.5rem;text-align:center;margin-bottom:2.5rem;position:relative;transition:all .5s}
+.dua-box:hover{border-color:rgba(181,98,106,.5);background:rgba(181,98,106,.1);transform:translateY(-4px)}
+.dua-box::before{top:10px;left:10px;width:30px;height:30px;border-width:1px 0 0 1px}
+.dua-box::after{bottom:10px;right:10px;width:30px;height:30px;border-width:0 1px 1px 0}
+.dua-box::before,.dua-box::after{content:'';position:absolute;border-color:var(--rose);border-style:solid;opacity:.4;transition:all .5s}
+.dua-box:hover::before,.dua-box:hover::after{width:50px;height:50px;opacity:.9}
+.arabic-text{font-family:'Amiri',serif;font-size:clamp(18px,3.5vw,28px);color:var(--rose-light);line-height:1.8;margin-bottom:.8rem}
+.dua-trans{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(13px,2vw,16px);color:rgba(253,240,242,.6);line-height:1.8}
+.parents-names{text-align:center;margin:2rem 0}
+.names-label{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(181,98,106,.6);margin-bottom:.6rem}
+.parents-name-text{font-family:'Cinzel Decorative',serif;font-size:clamp(16px,2.5vw,26px);color:var(--ivory);letter-spacing:1px}
+.parents-name-text span{color:var(--rose-light);display:inline-block;transition:transform .3s,letter-spacing .3s}
+.parents-name-text span:hover{transform:scale(1.08);letter-spacing:3px}
+.elders-row{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;margin-top:2rem}
+.elder-card{text-align:center;padding:1rem 1.5rem;border:.5px solid rgba(181,98,106,.1);transition:all .4s}
+.elder-card:hover{border-color:rgba(181,98,106,.4);transform:translateY(-4px);background:rgba(181,98,106,.05)}
+.elder-role{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(181,98,106,.6);margin-bottom:.3rem}
+.elder-name{font-family:'Amiri',serif;font-size:clamp(14px,2vw,18px);color:var(--ivory-dark)}
+
+/* ── DETAILS ── */
+#details-section{background:var(--bg2)}
+.details-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2rem}
+.detail-card{position:relative;padding:2rem 1.5rem;background:rgba(181,98,106,.04);overflow:hidden;clip-path:polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px);transition:transform .4s cubic-bezier(.25,.46,.45,.94),background .4s}
+.detail-card::before{content:'';position:absolute;inset:0;border:1px solid rgba(181,98,106,.18);clip-path:polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px);transition:border-color .4s}
+.detail-card::after{content:'';position:absolute;top:-120%;left:-60%;width:40%;height:350%;background:linear-gradient(105deg,transparent,rgba(181,98,106,.1),transparent);transition:left .7s ease,top .7s ease;pointer-events:none}
+.detail-card:hover{transform:translateY(-7px) scale(1.02);background:rgba(181,98,106,.1)}
+.detail-card:hover::before{border-color:rgba(181,98,106,.5)}
+.detail-card:hover::after{top:-10%;left:140%}
+.detail-icon{width:32px;height:32px;margin-bottom:1rem;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.detail-card:hover .detail-icon{transform:scale(1.2) rotate(8deg)}
+.detail-lbl{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(181,98,106,.7);margin-bottom:.4rem}
+.detail-val{font-family:'Cormorant Garamond',serif;font-size:clamp(15px,2vw,18px);color:var(--ivory);line-height:1.5}
+.detail-val strong{color:var(--rose-light);font-weight:400}
+
+
+/* ── PARENTS ── */
+#parents{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%)}
+.parents-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+@media(max-width:640px){.parents-layout{grid-template-columns:1fr}}
+.photo-frame{position:relative;padding:1.5rem;text-align:center}
+.photo-frame-inner{position:relative;width:200px;height:200px;margin:0 auto}
+.photo-placeholder{width:200px;height:200px;border-radius:50%;background:rgba(181,98,106,.1);border:1px solid rgba(181,98,106,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;transition:all .5s}
+.photo-placeholder:hover{border-color:rgba(181,98,106,.7);background:rgba(181,98,106,.18);transform:scale(1.03)}
+.photo-placeholder span{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(181,98,106,.5)}
+.frame-ring{position:absolute;top:-16px;left:-16px;width:232px;height:232px;border-radius:50%;border:.5px dashed rgba(181,98,106,.3);animation:spinSlow 35s linear infinite;pointer-events:none}
+.frame-ring2{position:absolute;top:-8px;left:-8px;width:216px;height:216px;border-radius:50%;border:.5px solid rgba(181,98,106,.15);animation:spinSlow 22s linear infinite reverse;pointer-events:none}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.bio-name{font-family:'Cinzel Decorative',serif;font-size:clamp(14px,2vw,20px);color:var(--rose-light);margin-bottom:.8rem}
+.bio-text{font-family:'Cormorant Garamond',serif;font-size:clamp(14px,1.8vw,17px);color:rgba(253,240,242,.75);line-height:1.9;font-style:italic}
+.baby-dua{background:rgba(181,98,106,.05);border-left:2px solid var(--rose);padding:1.5rem;margin-top:2rem;transition:all .4s}
+.baby-dua:hover{border-left-width:4px;background:rgba(181,98,106,.1);padding-left:2rem}
+.baby-dua .arabic-text{font-size:clamp(16px,2.5vw,22px);text-align:left}
+.baby-dua .dua-trans{text-align:left}
+
+/* ── RSVP ── */
+#rsvp{background:linear-gradient(135deg,#100508 0%,#1E0D12 50%,#100508 100%);text-align:center;padding:6rem 1.5rem;position:relative;overflow:hidden}
+#rsvp::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(181,98,106,.05) 0%,transparent 70%);pointer-events:none;animation:rsvpGlow 5s ease-in-out infinite alternate}
+@keyframes rsvpGlow{0%{opacity:.4}100%{opacity:1}}
+.rsvp-inner{position:relative;z-index:2;max-width:600px;margin:0 auto}
+.rsvp-text{font-family:'Cormorant Garamond',serif;font-size:clamp(15px,2.5vw,19px);color:rgba(253,240,242,.7);line-height:1.9;margin-bottom:2.5rem;font-style:italic}
+.rsvp-deadline{font-family:'Jost',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(181,98,106,.7);margin-bottom:2rem}
+.wa-btn{display:inline-flex;align-items:center;gap:12px;background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.28);color:#80ffaa;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;padding:14px 32px;text-decoration:none;border-radius:2px;transition:all .4s;position:relative;overflow:hidden}
+.wa-btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(37,211,102,.12);border-radius:50%;transform:translate(-50%,-50%);transition:width .6s,height .6s}
+.wa-btn:hover::before{width:400px;height:400px}
+.wa-btn:hover{background:rgba(37,211,102,.18);border-color:rgba(37,211,102,.6);transform:translateY(-4px);box-shadow:0 10px 40px rgba(37,211,102,.15)}
+.wa-icon{width:22px;height:22px;fill:#80ffaa;flex-shrink:0;transition:transform .4s}
+.wa-btn:hover .wa-icon{transform:rotate(20deg) scale(1.15)}
+
+/* ── EXTRA ── */
+#extra{background:var(--bg2)}
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:2rem}
+.extra-item{padding:1.5rem;border:.5px solid rgba(181,98,106,.12);border-radius:1px;transition:all .4s}
+.extra-item:hover{border-color:rgba(181,98,106,.4);transform:translateY(-5px);background:rgba(181,98,106,.05)}
+.extra-item svg{transition:transform .4s}
+.extra-item:hover svg{transform:scale(1.2) rotate(5deg)}
+.extra-lbl{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(181,98,106,.65);margin-bottom:.4rem;margin-top:.6rem}
+.extra-val{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ivory-dark);line-height:1.6}
+
+/* ── COUNTDOWN ── */
+#countdown{position:relative;background:#080205;padding:6rem 1.5rem;text-align:center;overflow:hidden}
+#starfield{position:absolute;inset:0;pointer-events:none}
+.countdown-inner{position:relative;z-index:2;max-width:700px;margin:0 auto}
+.countdown-title{font-family:'Cinzel Decorative',serif;font-size:clamp(14px,2.5vw,24px);color:var(--rose-light);margin-bottom:.6rem}
+.countdown-sub{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(181,98,106,.5);margin-bottom:3rem}
+.cnt-grid{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+.cnt-block{display:flex;flex-direction:column;align-items:center;gap:.5rem;min-width:80px;position:relative}
+.cnt-num{font-family:'Cinzel Decorative',serif;font-size:clamp(36px,8vw,72px);color:var(--rose-light);line-height:1;display:inline-block;transition:transform .2s cubic-bezier(.34,1.56,.64,1),color .2s}
+.cnt-num.flip{transform:scale(1.22);color:#fff}
+.cnt-num::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:rgba(181,98,106,.22)}
+.cnt-ring{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:calc(100% + 16px);height:calc(100% + 16px);border:.5px solid rgba(181,98,106,.1);border-radius:4px;pointer-events:none;animation:ringPulse 2s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{border-color:rgba(181,98,106,.08)}50%{border-color:rgba(181,98,106,.35)}}
+.cnt-lbl{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(181,98,106,.5)}
+.cnt-sep{font-family:'Cinzel Decorative',serif;font-size:48px;color:rgba(181,98,106,.2);line-height:1;margin-top:.3rem;animation:sepBlink 1s ease-in-out infinite}
+@keyframes sepBlink{0%,100%{opacity:.15}50%{opacity:.8}}
+
+/* ── FOOTER ── */
+footer{background:#080205;padding:4rem 1.5rem 2rem;text-align:center}
+.footer-crescent{margin-bottom:2rem;animation:crescentFloat 4s ease-in-out infinite alternate}
+@keyframes crescentFloat{0%{transform:translateY(0) rotate(-5deg)}100%{transform:translateY(-14px) rotate(5deg)}}
+.footer-names{font-family:'Cinzel Decorative',serif;font-size:clamp(13px,2vw,20px);color:var(--rose-light);margin-bottom:.5rem}
+.footer-date{font-family:'Amiri',serif;font-size:14px;color:rgba(181,98,106,.5);letter-spacing:3px;margin-bottom:1.5rem}
+.footer-social{display:flex;justify-content:center;gap:1.5rem;margin-bottom:2.5rem}
+.social-link{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(181,98,106,.4);text-decoration:none;transition:all .3s}
+.social-link:hover{color:var(--rose-light);letter-spacing:5px}
+.footer-copy{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:2px;color:rgba(181,98,106,.18)}
+
+/* ── FIXED ── */
+#particle-canvas{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4}
+.cursor-dot{position:fixed;border-radius:50%;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);animation:dotFade .9s ease forwards}
+@keyframes dotFade{0%{opacity:.9;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(0)}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-bismillah">بِسْمِ ٱللَّٰهِ</div>
+  <div class="loader-petals"><div class="lpetal"></div><div class="lpetal"></div><div class="lpetal"></div><div class="lpetal"></div><div class="lpetal"></div></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-text">Preparing your invitation</div>
+</div>
+
+<div id="progress-bar"></div>
+<canvas id="particle-canvas"></canvas>
+
+<!-- YouTube nasheed -->
+<audio id="nasheed-player" loop>
+  <source src="Qalbi Fil Madinah - Maher Zain & Harris J  Vocals Only - Without Music  Lyrics  Translation.mp3" type="audio/mpeg">
+</audio>
+<button id="music-btn" onclick="toggleNasheed()">♪ Nasheed</button>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+
+  <!-- Mist -->
+  <div class="mist" style="top:20%;background:radial-gradient(ellipse,rgba(181,98,106,.3),transparent 70%);--md:16s"></div>
+  <div class="mist" style="top:55%;background:radial-gradient(ellipse,rgba(201,132,42,.15),transparent 70%);--md:22s;animation-delay:-8s"></div>
+
+  <!-- Floating roses/florals -->
+  <svg class="float-rose" style="top:8%;left:3%;--rf:13s;width:80px" viewBox="0 0 80 80">
+    <circle cx="40" cy="40" r="16" fill="none" stroke="#B5626A" stroke-width=".6" opacity=".5"/>
+    <ellipse cx="40" cy="26" rx="7" ry="10" fill="#8A3040" opacity=".5" transform="rotate(0 40 40)"/>
+    <ellipse cx="51" cy="32" rx="7" ry="10" fill="#8A3040" opacity=".5" transform="rotate(45 40 40)"/>
+    <ellipse cx="54" cy="44" rx="7" ry="10" fill="#9A3848" opacity=".5" transform="rotate(90 40 40)"/>
+    <ellipse cx="48" cy="54" rx="7" ry="10" fill="#8A3040" opacity=".5" transform="rotate(135 40 40)"/>
+    <ellipse cx="40" cy="56" rx="7" ry="10" fill="#9A3848" opacity=".5" transform="rotate(180 40 40)"/>
+    <ellipse cx="32" cy="52" rx="7" ry="10" fill="#8A3040" opacity=".45" transform="rotate(225 40 40)"/>
+    <ellipse cx="27" cy="44" rx="7" ry="10" fill="#9A3848" opacity=".45" transform="rotate(270 40 40)"/>
+    <ellipse cx="30" cy="32" rx="7" ry="10" fill="#8A3040" opacity=".45" transform="rotate(315 40 40)"/>
+    <circle cx="40" cy="40" r="6" fill="#C97080" opacity=".6"/>
+    <circle cx="40" cy="40" r="3" fill="#E8A0A8" opacity=".7"/>
+  </svg>
+  <svg class="float-rose" style="top:15%;right:4%;--rf:17s;width:60px;animation-delay:-5s" viewBox="0 0 80 80">
+    <ellipse cx="40" cy="27" rx="6" ry="9" fill="#7A2838" opacity=".4" transform="rotate(0 40 40)"/>
+    <ellipse cx="50" cy="32" rx="6" ry="9" fill="#7A2838" opacity=".4" transform="rotate(51 40 40)"/>
+    <ellipse cx="53" cy="43" rx="6" ry="9" fill="#8A3040" opacity=".4" transform="rotate(102 40 40)"/>
+    <ellipse cx="46" cy="52" rx="6" ry="9" fill="#7A2838" opacity=".4" transform="rotate(153 40 40)"/>
+    <ellipse cx="34" cy="52" rx="6" ry="9" fill="#8A3040" opacity=".4" transform="rotate(204 40 40)"/>
+    <ellipse cx="27" cy="43" rx="6" ry="9" fill="#7A2838" opacity=".4" transform="rotate(255 40 40)"/>
+    <ellipse cx="30" cy="32" rx="6" ry="9" fill="#8A3040" opacity=".4" transform="rotate(306 40 40)"/>
+    <circle cx="40" cy="40" r="5" fill="#C97080" opacity=".5"/>
+  </svg>
+  <svg class="float-rose" style="top:60%;left:2%;--rf:10s;width:40px;animation-delay:-3s" viewBox="0 0 80 80">
+    <ellipse cx="40" cy="27" rx="6" ry="9" fill="#7A2838" opacity=".35" transform="rotate(0 40 40)"/>
+    <ellipse cx="51" cy="34" rx="6" ry="9" fill="#8A3040" opacity=".35" transform="rotate(60 40 40)"/>
+    <ellipse cx="51" cy="46" rx="6" ry="9" fill="#7A2838" opacity=".35" transform="rotate(120 40 40)"/>
+    <ellipse cx="40" cy="53" rx="6" ry="9" fill="#8A3040" opacity=".35" transform="rotate(180 40 40)"/>
+    <ellipse cx="29" cy="46" rx="6" ry="9" fill="#7A2838" opacity=".35" transform="rotate(240 40 40)"/>
+    <ellipse cx="29" cy="34" rx="6" ry="9" fill="#8A3040" opacity=".35" transform="rotate(300 40 40)"/>
+    <circle cx="40" cy="40" r="5" fill="#B86070" opacity=".45"/>
+  </svg>
+  <svg class="float-rose" style="top:70%;right:3%;--rf:15s;width:32px;animation-delay:-8s" viewBox="0 0 80 80">
+    <ellipse cx="40" cy="28" rx="5" ry="8" fill="#7A2838" opacity=".3" transform="rotate(0 40 40)"/>
+    <ellipse cx="50" cy="35" rx="5" ry="8" fill="#8A3040" opacity=".3" transform="rotate(72 40 40)"/>
+    <ellipse cx="48" cy="48" rx="5" ry="8" fill="#7A2838" opacity=".3" transform="rotate(144 40 40)"/>
+    <ellipse cx="32" cy="48" rx="5" ry="8" fill="#8A3040" opacity=".3" transform="rotate(216 40 40)"/>
+    <ellipse cx="30" cy="35" rx="5" ry="8" fill="#7A2838" opacity=".3" transform="rotate(288 40 40)"/>
+    <circle cx="40" cy="40" r="4" fill="#B86070" opacity=".4"/>
+  </svg>
+
+  <!-- Petal rain (canvas-handled below, but also a few CSS ones) -->
+  <div class="petal-fall" style="left:10%;--pf:7s;--px:40px;animation-delay:0s"><svg width="10" height="14" viewBox="0 0 10 14"><ellipse cx="5" cy="7" rx="4" ry="6" fill="#B5626A" opacity=".6"/></svg></div>
+  <div class="petal-fall" style="left:25%;--pf:9s;--px:-30px;animation-delay:-2s"><svg width="8" height="12" viewBox="0 0 8 12"><ellipse cx="4" cy="6" rx="3" ry="5" fill="#D4889A" opacity=".5"/></svg></div>
+  <div class="petal-fall" style="left:50%;--pf:11s;--px:50px;animation-delay:-4s"><svg width="10" height="14" viewBox="0 0 10 14"><ellipse cx="5" cy="7" rx="4" ry="6" fill="#E8A0A8" opacity=".4"/></svg></div>
+  <div class="petal-fall" style="left:70%;--pf:8s;--px:-40px;animation-delay:-1s"><svg width="8" height="12" viewBox="0 0 8 12"><ellipse cx="4" cy="6" rx="3" ry="5" fill="#B5626A" opacity=".55"/></svg></div>
+  <div class="petal-fall" style="left:85%;--pf:10s;--px:35px;animation-delay:-6s"><svg width="10" height="14" viewBox="0 0 10 14"><ellipse cx="5" cy="7" rx="4" ry="6" fill="#D4889A" opacity=".45"/></svg></div>
+  <div class="petal-fall" style="left:40%;--pf:12s;--px:-25px;animation-delay:-8s"><svg width="8" height="12" viewBox="0 0 8 12"><ellipse cx="4" cy="6" rx="3" ry="5" fill="#F0C0C8" opacity=".35"/></svg></div>
+
+  <!-- Lanterns -->
+  <div class="lantern-wrap" id="l1" style="left:7%;top:8%">
+    <svg class="lantern-glow-rose lantern-string" width="40" height="74" viewBox="0 0 40 74">
+      <line x1="20" y1="0" x2="20" y2="10" stroke="#B5626A" stroke-width="1.5"/>
+      <polygon points="12,10 28,10 32,18 8,18" fill="#2A0D14" stroke="#B5626A" stroke-width=".8"/>
+      <rect x="8" y="18" width="24" height="34" rx="2" fill="#1A0810" stroke="#B5626A" stroke-width=".8"/>
+      <line x1="8" y1="26" x2="32" y2="26" stroke="#B5626A" stroke-width=".4" opacity=".5"/>
+      <line x1="8" y1="34" x2="32" y2="34" stroke="#B5626A" stroke-width=".4" opacity=".5"/>
+      <line x1="8" y1="42" x2="32" y2="42" stroke="#B5626A" stroke-width=".4" opacity=".5"/>
+      <line x1="16" y1="18" x2="16" y2="52" stroke="#B5626A" stroke-width=".4" opacity=".5"/>
+      <line x1="24" y1="18" x2="24" y2="52" stroke="#B5626A" stroke-width=".4" opacity=".5"/>
+      <ellipse cx="20" cy="35" rx="9" ry="11" fill="rgba(181,98,106,.18)"/>
+      <ellipse class="lantern-inner-rose" cx="20" cy="35" rx="5" ry="7" fill="rgba(240,160,168,.55)"/>
+      <polygon points="8,52 32,52 30,60 10,60" fill="#2A0D14" stroke="#B5626A" stroke-width=".8"/>
+      <polygon points="12,60 28,60 22,72 18,72" fill="#1A0810" stroke="#B5626A" stroke-width=".8"/>
+      <circle cx="20" cy="72" r="2.5" fill="#B5626A"/>
+    </svg>
+  </div>
+  <div class="lantern-wrap" id="l2" style="right:8%;top:5%">
+    <svg class="lantern-glow-rose lantern-string" width="32" height="60" viewBox="0 0 32 60" style="animation-delay:-1.5s">
+      <line x1="16" y1="0" x2="16" y2="8" stroke="#B5626A" stroke-width="1.2"/>
+      <polygon points="9,8 23,8 26,14 6,14" fill="#2A0D14" stroke="#B5626A" stroke-width=".7"/>
+      <rect x="6" y="14" width="20" height="28" rx="2" fill="#1A0810" stroke="#B5626A" stroke-width=".7"/>
+      <line x1="6" y1="21" x2="26" y2="21" stroke="#B5626A" stroke-width=".3" opacity=".5"/>
+      <line x1="6" y1="28" x2="26" y2="28" stroke="#B5626A" stroke-width=".3" opacity=".5"/>
+      <line x1="13" y1="14" x2="13" y2="42" stroke="#B5626A" stroke-width=".3" opacity=".5"/>
+      <line x1="19" y1="14" x2="19" y2="42" stroke="#B5626A" stroke-width=".3" opacity=".5"/>
+      <ellipse cx="16" cy="28" rx="7" ry="9" fill="rgba(181,98,106,.15)"/>
+      <ellipse class="lantern-inner-rose" cx="16" cy="28" rx="3.5" ry="5.5" fill="rgba(240,160,168,.5)" style="animation-delay:-.8s"/>
+      <polygon points="6,42 26,42 24,49 8,49" fill="#2A0D14" stroke="#B5626A" stroke-width=".7"/>
+      <polygon points="10,49 22,49 18,59 14,59" fill="#1A0810" stroke="#B5626A" stroke-width=".7"/>
+      <circle cx="16" cy="59" r="2" fill="#B5626A"/>
+    </svg>
+  </div>
+  <div class="lantern-wrap" id="l3" style="left:23%;top:4%">
+    <svg class="lantern-glow-rose lantern-string" width="26" height="48" viewBox="0 0 26 48" style="animation-delay:-2.5s">
+      <line x1="13" y1="0" x2="13" y2="6" stroke="#B5626A" stroke-width="1"/>
+      <polygon points="7,6 19,6 21,11 5,11" fill="#2A0D14" stroke="#B5626A" stroke-width=".6"/>
+      <rect x="5" y="11" width="16" height="22" rx="1" fill="#1A0810" stroke="#B5626A" stroke-width=".6"/>
+      <ellipse cx="13" cy="22" rx="5.5" ry="7.5" fill="rgba(181,98,106,.12)"/>
+      <ellipse class="lantern-inner-rose" cx="13" cy="22" rx="2.5" ry="4" fill="rgba(240,160,168,.45)" style="animation-delay:-1.5s"/>
+      <polygon points="5,33 21,33 20,39 6,39" fill="#2A0D14" stroke="#B5626A" stroke-width=".6"/>
+      <polygon points="8,39 18,39 15,47 11,47" fill="#1A0810" stroke="#B5626A" stroke-width=".6"/>
+      <circle cx="13" cy="47" r="1.5" fill="#B5626A"/>
+    </svg>
+  </div>
+  <div class="lantern-wrap" id="l4" style="right:25%;top:7%">
+    <svg class="lantern-glow-rose lantern-string" width="26" height="48" viewBox="0 0 26 48" style="animation-delay:-.8s">
+      <line x1="13" y1="0" x2="13" y2="6" stroke="#B5626A" stroke-width="1"/>
+      <polygon points="7,6 19,6 21,11 5,11" fill="#2A0D14" stroke="#B5626A" stroke-width=".6"/>
+      <rect x="5" y="11" width="16" height="22" rx="1" fill="#1A0810" stroke="#B5626A" stroke-width=".6"/>
+      <ellipse cx="13" cy="22" rx="5.5" ry="7.5" fill="rgba(181,98,106,.12)"/>
+      <ellipse class="lantern-inner-rose" cx="13" cy="22" rx="2.5" ry="4" fill="rgba(240,160,168,.45)" style="animation-delay:-3s"/>
+      <polygon points="5,33 21,33 20,39 6,39" fill="#2A0D14" stroke="#B5626A" stroke-width=".6"/>
+      <polygon points="8,39 18,39 15,47 11,47" fill="#1A0810" stroke="#B5626A" stroke-width=".6"/>
+      <circle cx="13" cy="47" r="1.5" fill="#B5626A"/>
+    </svg>
+  </div>
+
+  <!-- Light beams rose -->
+  <div class="light-beam" style="left:49%;height:280px;background:linear-gradient(180deg,rgba(181,98,106,0),rgba(181,98,106,.18),rgba(181,98,106,0));animation-delay:0s"></div>
+  <div class="light-beam" style="left:42%;height:200px;background:linear-gradient(180deg,rgba(181,98,106,0),rgba(181,98,106,.1),rgba(181,98,106,0));animation-delay:-1.5s"></div>
+  <div class="light-beam" style="left:56%;height:180px;background:linear-gradient(180deg,rgba(181,98,106,0),rgba(181,98,106,.08),rgba(181,98,106,0));animation-delay:-3s"></div>
+
+  <!-- Hero text -->
+  <div class="hero-content" id="hero-text">
+    <div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">With the Grace of Allah</p>
+    <h1 class="hero-title">Baby Shower</h1>
+    <p class="hero-name">Sahanah Suhail</p>
+    <p class="hero-date">Sunday · 24 May 2026 · 12:00 PM</p>
+  </div>
+
+  <!-- Mosque — rose gold palette -->
+  <svg id="mosque-svg" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3A1520"/><stop offset="100%" stop-color="#1A0810"/></linearGradient>
+      <linearGradient id="domeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4A1E28"/><stop offset="100%" stop-color="#2A0D18"/></linearGradient>
+    </defs>
+    <rect x="0" y="380" width="900" height="40" fill="#1A0810"/>
+    <rect x="80" y="240" width="740" height="140" fill="url(#wallG)"/>
+    <g fill="#3A1520" stroke="#B5626A" stroke-width=".5">
+      <rect x="80" y="220" width="18" height="20"/><rect x="106" y="220" width="18" height="20"/><rect x="132" y="220" width="18" height="20"/>
+      <rect x="750" y="220" width="18" height="20"/><rect x="776" y="220" width="18" height="20"/><rect x="802" y="220" width="18" height="20"/>
+      <rect x="300" y="208" width="18" height="18"/><rect x="326" y="208" width="18" height="18"/><rect x="352" y="208" width="18" height="18"/>
+      <rect x="554" y="208" width="18" height="18"/><rect x="580" y="208" width="18" height="18"/><rect x="606" y="208" width="18" height="18"/>
+    </g>
+    <rect x="100" y="120" width="50" height="240" fill="url(#wallG)" stroke="#B5626A" stroke-width=".6"/>
+    <rect x="92" y="185" width="66" height="8" rx="1" fill="#3A1520" stroke="#B5626A" stroke-width=".6"/>
+    <rect x="96" y="178" width="58" height="7" rx="1" fill="#2A0D14" stroke="#B5626A" stroke-width=".5"/>
+    <rect x="108" y="80" width="34" height="100" fill="url(#domeG)" stroke="#B5626A" stroke-width=".6"/>
+    <path d="M108 80 Q125 40 142 80" fill="#5A2030" stroke="#B5626A" stroke-width=".7"/>
+    <g class="crescent-bob" transform="translate(125,36)"><path d="M0 0 A10 10 0 1 1 0 18 A6 6 0 1 0 0 0" fill="#B5626A" opacity=".9"/><line x1="0" y1="-4" x2="0" y2="-12" stroke="#B5626A" stroke-width="1.2"/><polygon points="-3,-16 0,-22 3,-16" fill="#B5626A"/></g>
+    <rect x="116" y="100" width="18" height="24" rx="9" fill="none" stroke="#B5626A" stroke-width=".6" opacity=".6"/>
+    <rect x="116" y="140" width="18" height="24" rx="9" fill="none" stroke="#B5626A" stroke-width=".6" opacity=".6"/>
+    <rect x="116" y="220" width="18" height="28" rx="9" fill="none" stroke="#B5626A" stroke-width=".5" opacity=".5"/>
+    <rect x="750" y="120" width="50" height="240" fill="url(#wallG)" stroke="#B5626A" stroke-width=".6"/>
+    <rect x="742" y="185" width="66" height="8" rx="1" fill="#3A1520" stroke="#B5626A" stroke-width=".6"/>
+    <rect x="746" y="178" width="58" height="7" rx="1" fill="#2A0D14" stroke="#B5626A" stroke-width=".5"/>
+    <rect x="758" y="80" width="34" height="100" fill="url(#domeG)" stroke="#B5626A" stroke-width=".6"/>
+    <path d="M758 80 Q775 40 792 80" fill="#5A2030" stroke="#B5626A" stroke-width=".7"/>
+    <g class="crescent-bob" style="animation-delay:-.8s" transform="translate(775,36)"><path d="M0 0 A10 10 0 1 1 0 18 A6 6 0 1 0 0 0" fill="#B5626A" opacity=".9"/><line x1="0" y1="-4" x2="0" y2="-12" stroke="#B5626A" stroke-width="1.2"/><polygon points="-3,-16 0,-22 3,-16" fill="#B5626A"/></g>
+    <rect x="766" y="100" width="18" height="24" rx="9" fill="none" stroke="#B5626A" stroke-width=".6" opacity=".6"/>
+    <rect x="766" y="140" width="18" height="24" rx="9" fill="none" stroke="#B5626A" stroke-width=".6" opacity=".6"/>
+    <rect x="766" y="220" width="18" height="28" rx="9" fill="none" stroke="#B5626A" stroke-width=".5" opacity=".5"/>
+    <g opacity=".75">
+      <rect x="220" y="190" width="32" height="190" fill="url(#wallG)" stroke="#B5626A" stroke-width=".5"/>
+      <rect x="215" y="238" width="42" height="6" rx="1" fill="#3A1520" stroke="#B5626A" stroke-width=".4"/>
+      <rect x="224" y="162" width="24" height="60" fill="url(#domeG)" stroke="#B5626A" stroke-width=".5"/>
+      <path d="M224 162 Q236 138 248 162" fill="#5A2030" stroke="#B5626A" stroke-width=".6"/>
+      <g class="crescent-bob" style="animation-delay:-1.5s" transform="translate(236,130)"><path d="M0 0 A7 7 0 1 1 0 12 A4 4 0 1 0 0 0" fill="#B5626A" opacity=".8"/><line x1="0" y1="-2" x2="0" y2="-8" stroke="#B5626A" stroke-width="1"/><polygon points="-2,-11 0,-16 2,-11" fill="#B5626A"/></g>
+    </g>
+    <g opacity=".75">
+      <rect x="648" y="190" width="32" height="190" fill="url(#wallG)" stroke="#B5626A" stroke-width=".5"/>
+      <rect x="643" y="238" width="42" height="6" rx="1" fill="#3A1520" stroke="#B5626A" stroke-width=".4"/>
+      <rect x="652" y="162" width="24" height="60" fill="url(#domeG)" stroke="#B5626A" stroke-width=".5"/>
+      <path d="M652 162 Q664 138 676 162" fill="#5A2030" stroke="#B5626A" stroke-width=".6"/>
+      <g class="crescent-bob" style="animation-delay:-2.2s" transform="translate(664,130)"><path d="M0 0 A7 7 0 1 1 0 12 A4 4 0 1 0 0 0" fill="#B5626A" opacity=".8"/><line x1="0" y1="-2" x2="0" y2="-8" stroke="#B5626A" stroke-width="1"/><polygon points="-2,-11 0,-16 2,-11" fill="#B5626A"/></g>
+    </g>
+    <g class="dome-glow-rose">
+      <ellipse cx="450" cy="170" rx="120" ry="110" fill="url(#domeG)" stroke="#B5626A" stroke-width="1"/>
+      <rect x="348" y="230" width="204" height="30" fill="#3A1520" stroke="#B5626A" stroke-width=".7"/>
+      <line x1="450" y1="65" x2="450" y2="275" stroke="#B5626A" stroke-width=".3" opacity=".3"/>
+      <line x1="335" y1="170" x2="565" y2="170" stroke="#B5626A" stroke-width=".3" opacity=".3"/>
+      <ellipse cx="450" cy="170" rx="80" ry="73" fill="none" stroke="#B5626A" stroke-width=".4" opacity=".3"/>
+      <ellipse cx="450" cy="170" rx="50" ry="46" fill="none" stroke="#B5626A" stroke-width=".3" opacity=".2"/>
+    </g>
+    <rect x="434" y="60" width="32" height="20" fill="#4A1E28" stroke="#B5626A" stroke-width=".7"/>
+    <g class="crescent-bob" style="animation-delay:-.4s" transform="translate(450,44)"><path d="M0 0 A14 14 0 1 1 0 26 A9 9 0 1 0 0 0" fill="#B5626A"/><line x1="0" y1="-6" x2="0" y2="-18" stroke="#B5626A" stroke-width="1.8"/><polygon points="-4,-22 0,-32 4,-22" fill="#B5626A"/></g>
+    <path d="M340 380 L340 280 Q450 200 560 280 L560 380 Z" fill="#1E0A12" stroke="#B5626A" stroke-width=".8"/>
+    <path d="M360 380 L360 290 Q450 218 540 290 L540 380 Z" fill="none" stroke="#B5626A" stroke-width=".5" opacity=".4"/>
+    <path d="M410 380 L410 320 Q450 294 490 320 L490 380 Z" fill="#14060E" stroke="#B5626A" stroke-width=".7"/>
+    <line x1="450" y1="310" x2="450" y2="380" stroke="#B5626A" stroke-width=".5" opacity=".6"/>
+    <rect x="418" y="330" width="26" height="16" rx="2" fill="none" stroke="#B5626A" stroke-width=".4" opacity=".5"/>
+    <rect x="456" y="330" width="26" height="16" rx="2" fill="none" stroke="#B5626A" stroke-width=".4" opacity=".5"/>
+    <g class="lantern-svg-swing" style="transform-origin:430px 175px">
+      <line x1="430" y1="175" x2="430" y2="196" stroke="#B5626A" stroke-width=".8" opacity=".7"/>
+      <rect x="425" y="196" width="10" height="14" rx="2" fill="#1A0810" stroke="#B5626A" stroke-width=".6"/>
+      <ellipse cx="430" cy="203" rx="4" ry="5" fill="rgba(181,98,106,.4)"/>
+    </g>
+    <g class="lantern-svg-swing" style="transform-origin:470px 175px;animation-delay:-1.5s">
+      <line x1="470" y1="175" x2="470" y2="196" stroke="#B5626A" stroke-width=".8" opacity=".7"/>
+      <rect x="465" y="196" width="10" height="14" rx="2" fill="#1A0810" stroke="#B5626A" stroke-width=".6"/>
+      <ellipse cx="470" cy="203" rx="4" ry="5" fill="rgba(181,98,106,.4)"/>
+    </g>
+    <g opacity=".6">
+      <path d="M185 280 L185 320 Q210 298 235 320 L235 280 Z" fill="none" stroke="#B5626A" stroke-width=".6"/>
+      <path d="M270 280 L270 320 Q295 298 320 320 L320 280 Z" fill="none" stroke="#B5626A" stroke-width=".6"/>
+      <path d="M580 280 L580 320 Q605 298 630 320 L630 280 Z" fill="none" stroke="#B5626A" stroke-width=".6"/>
+      <path d="M665 280 L665 320 Q690 298 715 320 L715 280 Z" fill="none" stroke="#B5626A" stroke-width=".6"/>
+    </g>
+    <rect x="80" y="375" width="740" height="5" fill="#B5626A" opacity=".2"/>
+  </svg>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="islamic-divider">
+  <div class="divider-line"></div>
+  <svg class="divider-star" viewBox="0 0 48 48"><polygon points="24,2 28.4,16.4 43,16.4 31.3,25.6 35.7,40 24,30.8 12.3,40 16.7,25.6 5,16.4 19.6,16.4" fill="none" stroke="#B5626A" stroke-width=".8" opacity=".7"/><circle cx="24" cy="24" r="3" fill="#B5626A" opacity=".5"/></svg>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ═══ BLESSING ═══ -->
+<section id="blessing">
+  <div class="section">
+    <p class="section-label reveal">In the Name of Allah, Most Gracious, Most Merciful</p>
+    <div class="dua-box reveal reveal-delay-1">
+      <p class="arabic-text">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ</p>
+      <p class="dua-trans">"Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous." — Surah Al-Furqan 25:74</p>
+    </div>
+    <div class="parents-names reveal reveal-delay-2">
+      <p class="names-label">Together with joy, the families of</p>
+      <p class="parents-name-text"><span>Sahanah</span> &amp; <span>Suhail</span></p>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:rgba(253,240,242,.55);margin-top:.8rem;line-height:1.8">invite you to celebrate the imminent arrival<br>of their beloved little one</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="islamic-divider">
+  <div class="divider-line"></div>
+  <svg class="divider-star" viewBox="0 0 48 48"><rect x="14" y="14" width="20" height="20" transform="rotate(45 24 24)" fill="none" stroke="#B5626A" stroke-width=".8" opacity=".5"/><circle cx="24" cy="24" r="3.5" fill="#B5626A" opacity=".5"/></svg>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ═══ DETAILS ═══ -->
+<section id="details-section">
+  <div class="section">
+    <p class="section-label reveal">You Are Warmly Invited</p>
+    <h2 class="section-title reveal">Celebration Details</h2>
+    <div class="details-grid">
+      <div class="detail-card reveal">
+        <svg class="detail-icon" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="22" rx="2" stroke="#B5626A" stroke-width=".8"/><line x1="4" y1="12" x2="28" y2="12" stroke="#B5626A" stroke-width=".6"/><line x1="10" y1="3" x2="10" y2="9" stroke="#B5626A" stroke-width=".8"/><line x1="22" y1="3" x2="22" y2="9" stroke="#B5626A" stroke-width=".8"/><rect x="10" y="16" width="5" height="4" rx=".5" fill="#B5626A" opacity=".5"/></svg>
+        <p class="detail-lbl">Date</p><p class="detail-val"><strong>Sunday</strong><br>24 May 2026</p>
+      </div>
+      <div class="detail-card reveal reveal-delay-1">
+        <svg class="detail-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#B5626A" stroke-width=".8"/><line x1="16" y1="16" x2="16" y2="8" stroke="#B5626A" stroke-width="1"/><line x1="16" y1="16" x2="22" y2="16" stroke="#B5626A" stroke-width=".8"/><circle cx="16" cy="16" r="1.5" fill="#B5626A"/></svg>
+        <p class="detail-lbl">Time</p><p class="detail-val"><strong>12:00 PM - 3:00 PM</strong><br>until evening</p>
+      </div>
+      <div class="detail-card reveal reveal-delay-2">
+        <svg class="detail-icon" viewBox="0 0 32 32" fill="none"><path d="M16 4 C10 4 6 9 6 14 C6 21 16 29 16 29 C16 29 26 21 26 14 C26 9 22 4 16 4Z" stroke="#B5626A" stroke-width=".8"/><circle cx="16" cy="14" r="4" stroke="#B5626A" stroke-width=".6"/></svg>
+        <p class="detail-lbl">Venue</p><p class="detail-val"><strong>Level 3, THE ISTANA BALLROOM 3</strong><br>KINEX Mall, 11 Tanjong Katong Rd,<br>Singapore 437157</p>
+      </div>
+      <div class="detail-card reveal">
+        <svg class="detail-icon" viewBox="0 0 32 32" fill="none"><path d="M16 4 A10 10 0 1 1 16 24 A6 6 0 1 0 16 4" fill="#B5626A" opacity=".35"/></svg>
+        <p class="detail-lbl">Hosted By</p><p class="detail-val"><strong>Sahanah Suhail</strong><br>&amp; family</p>
+      </div>
+      <div class="detail-card reveal reveal-delay-1">
+        <svg class="detail-icon" viewBox="0 0 32 32" fill="none"><path d="M16 4 L18 10 L24 10 L19.5 14 L21 20 L16 16.5 L11 20 L12.5 14 L8 10 L14 10 Z" stroke="#B5626A" stroke-width=".7" fill="rgba(181,98,106,.15)"/></svg>
+        <p class="detail-lbl">Special Prayer</p><p class="detail-val">Dua &amp; blessings<br>for mother &amp; child</p>
+      </div>
+      <div class="detail-card reveal reveal-delay-2">
+        <svg class="detail-icon" viewBox="0 0 32 32" fill="none"><path d="M8 20 Q16 10 24 20" stroke="#B5626A" stroke-width=".8"/><rect x="10" y="20" width="12" height="6" rx="1" stroke="#B5626A" stroke-width=".7"/></svg>
+        <p class="detail-lbl">Refreshments</p><p class="detail-val">Lunch<br>&amp; sweet treats</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="islamic-divider">
+  <div class="divider-line"></div>
+  <svg class="divider-star" viewBox="0 0 48 48"><path d="M24 4 L27 17 L40 17 L29.5 25.5 L33 38 L24 30 L15 38 L18.5 25.5 L8 17 L21 17 Z" fill="none" stroke="#B5626A" stroke-width=".7" opacity=".6"/><circle cx="24" cy="24" r="2" fill="#B5626A" opacity=".5"/></svg>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ═══ PARENTS ═══ -->
+<section id="parents">
+  <div class="section">
+    <p class="section-label reveal">With Love &amp; Gratitude</p>
+    <h2 class="section-title reveal">Parents-to-Be</h2>
+    <div class="parents-layout">
+      <div class="photo-frame reveal-left">
+        <div class="photo-frame-inner">
+          <div class="frame-ring"></div>
+          <div class="frame-ring2"></div>
+          <div class="photo-placeholder">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="18" r="10" stroke="#B5626A" stroke-width=".8" opacity=".5"/><path d="M8 42 C8 32 16 28 24 28 C32 28 40 32 40 42" stroke="#B5626A" stroke-width=".8" fill="none" opacity=".5"/></svg>
+             <img src="SahanahS.jpeg" style="width:200px;height:200px;border-radius:50%;object-fit:cover;object-position:center;" alt="Sahanah & Suhail">
+          </div>
+        </div>
+        <p style="font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--rose-light);margin-top:1.5rem;text-align:center">Sahanah &amp; Suhail</p>
+      </div>
+      <div class="parents-bio reveal-right">
+        <p class="bio-name">A Message from the Parents</p>
+        <p class="bio-text">"We are overwhelmed with gratitude to Allah (SWT) for this precious blessing. As we prepare to welcome our little one into this world, we are filled with awe at the miracle of life and the mercy of our Creator. Your presence and duas mean the world to us — we cannot wait to share this joy with our beloved family and friends."</p>
+        <div class="baby-dua">
+          <p class="arabic-text">اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا</p>
+          <p class="dua-trans">"O Allah, bless us in what You have provided for us." May our child be a light of this Ummah, righteous, healthy, and a comfort to our eyes. Ameen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="islamic-divider">
+  <div class="divider-line"></div>
+  <svg class="divider-star" viewBox="0 0 48 48"><polygon points="24,4 30,18 44,18 33,27 37,41 24,32 11,41 15,27 4,18 18,18" fill="none" stroke="#B5626A" stroke-width=".7" opacity=".55"/><circle cx="24" cy="24" r="2.5" fill="#B5626A" opacity=".5"/></svg>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ═══ RSVP ═══ -->
+<section id="rsvp">
+  <div class="rsvp-inner">
+    <p class="section-label reveal">We Hope to See You</p>
+    <h2 class="section-title reveal">Kindly RSVP</h2>
+    <p class="rsvp-text reveal reveal-delay-1">"And hold firmly to the rope of Allah all together and do not become divided." — Surah Al-Imran 3:103<br><br>Your presence is a blessing. Please let us know if you will be joining us so we may welcome you with open hearts.</p>
+    <p class="rsvp-deadline reveal reveal-delay-2">Please RSVP by · 20 May 2026</p>
+    <a class="wa-btn reveal reveal-delay-3" href="https://wa.me/6586692024?text=Assalamu%20Alaikum!%20I%20would%20love%20to%20attend%20Sahanah%27s%20Baby%20Shower%20on%2024%20May%202026%20inshaAllah" target="_blank">
+      <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg>
+      RSVP via WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="islamic-divider" style="background:var(--bg2)">
+  <div class="divider-line"></div>
+  <svg class="divider-star" viewBox="0 0 48 48"><path d="M24 6 A18 18 0 1 1 24 42 A12 12 0 1 0 24 6" fill="none" stroke="#B5626A" stroke-width=".7" opacity=".5"/><circle cx="24" cy="24" r="2" fill="#B5626A" opacity=".4"/></svg>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ═══ EXTRA ═══ -->
+<section id="extra" style="background:var(--bg2)">
+  <div class="section">
+    <p class="section-label reveal">Good to Know</p>
+    <h2 class="section-title reveal">Event Information</h2>
+    <div class="extra-grid">
+      <div class="extra-item reveal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 4h10M5 8h14M12 4v16M8 20h8" stroke="#B5626A" stroke-width=".8" stroke-linecap="round"/></svg><p class="extra-lbl">Hashtag</p><p class="extra-val">#SahanahSuhailBabyShower</p></div>
+      <div class="extra-item reveal reveal-delay-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#B5626A" stroke-width=".8"/><path d="M12 6 L12 12 L16 14" stroke="#B5626A" stroke-width=".8" stroke-linecap="round"/></svg><p class="extra-lbl">Dress Code</p><p class="extra-val">Elegant modest — rose, blush, or ivory tones welcome</p></div>
+      <div class="extra-item reveal reveal-delay-2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="8" rx="2" stroke="#B5626A" stroke-width=".8"/><path d="M7 10 V8 A5 5 0 0 1 17 8 V10" stroke="#B5626A" stroke-width=".8" fill="none"/></svg><p class="extra-lbl">Gift Preferences</p><p class="extra-val">Your dua &amp; presence is the greatest gift.</p></div>
+      <div class="extra-item reveal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#B5626A" stroke-width=".8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#B5626A" stroke-width=".8" stroke-linecap="round" opacity=".5"/></svg><p class="extra-lbl">Weather</p><p class="extra-val">May in Singapore — warm &amp; sunny. Light modest layers recommended</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COUNTDOWN ═══ -->
+<section id="countdown">
+  <canvas id="starfield"></canvas>
+  <div class="countdown-inner">
+    <p class="section-label" style="opacity:.7">The Blessed Day Approaches</p>
+    <h2 class="countdown-title reveal">Counting Down With Joy</h2>
+    <p class="countdown-sub reveal">24 May 2026 · 11:00 AM</p>
+    <div class="cnt-grid reveal reveal-delay-1">
+      <div class="cnt-block"><div class="cnt-ring"></div><span class="cnt-num" id="cnt-d">00</span><span class="cnt-lbl">Days</span></div>
+      <span class="cnt-sep">·</span>
+      <div class="cnt-block"><div class="cnt-ring"></div><span class="cnt-num" id="cnt-h">00</span><span class="cnt-lbl">Hours</span></div>
+      <span class="cnt-sep">·</span>
+      <div class="cnt-block"><div class="cnt-ring"></div><span class="cnt-num" id="cnt-m">00</span><span class="cnt-lbl">Minutes</span></div>
+      <span class="cnt-sep">·</span>
+      <div class="cnt-block"><div class="cnt-ring"></div><span class="cnt-num" id="cnt-s">00</span><span class="cnt-lbl">Seconds</span></div>
+    </div>
+    <p style="font-family:'Amiri',serif;font-style:italic;font-size:16px;color:rgba(181,98,106,.45);margin-top:2.5rem;line-height:1.8" class="reveal reveal-delay-2">إِنَّ مَعَ الْعُسْرِ يُسْرًا<br><span style="font-family:'Cormorant Garamond',serif;font-size:13px;color:rgba(253,240,242,.35)">"Verily, with hardship comes ease." — Surah Ash-Sharh 94:6</span></p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-crescent">
+    <svg width="60" height="50" viewBox="0 0 60 50"><path d="M30 5 A20 20 0 1 1 30 45 A14 14 0 1 0 30 5" fill="#B5626A" opacity=".5"/></svg>
+  </div>
+  <p class="footer-names reveal">Sahanah &amp; Suhail</p>
+  <p class="footer-date reveal">24th May 2026</p>
+  <div class="footer-social reveal">
+    <a class="social-link" href="#">Instagram</a>
+    <span style="color:rgba(181,98,106,.2)">·</span>
+    <a class="social-link" href="#">Facebook</a>
+    <span style="color:rgba(181,98,106,.2)">·</span>
+    <a class="social-link" href="#">WhatsApp</a>
+  </div>
+  <p class="footer-copy">Made with love &amp; duas · #SahanahSuhailBabyShower</p>
+</footer>
+
+<script>
+// ── LOADER ──
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    document.getElementById('loader').classList.add('done');
+    setTimeout(checkReveal,200);
+  },2400);
+});
+
+// ── STARFIELD (rose-tinted) ──
+(function(){
+  var cv=document.getElementById('starfield');
+  var sec=document.getElementById('countdown');
+  function resize(){cv.width=sec.offsetWidth;cv.height=sec.offsetHeight}
+  resize(); window.addEventListener('resize',resize);
+  var ctx=cv.getContext('2d');
+  var stars=[];
+  for(var i=0;i<250;i++)stars.push({
+    x:Math.random()*cv.width,y:Math.random()*cv.height,
+    r:Math.random()*1.8+.2,o:Math.random(),
+    v:Math.random()*.007+.002,
+    vx:(Math.random()-.5)*.06,vy:(Math.random()-.5)*.06,
+    rose:Math.random()>.7
+  });
+  (function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    stars.forEach(function(s){
+      s.o+=s.v; if(s.o>1||s.o<0)s.v=-s.v;
+      s.x+=s.vx; s.y+=s.vy;
+      if(s.x<0)s.x=cv.width; if(s.x>cv.width)s.x=0;
+      if(s.y<0)s.y=cv.height; if(s.y>cv.height)s.y=0;
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=s.rose?'rgba(232,160,168,'+s.o.toFixed(2)+')':'rgba(255,255,255,'+s.o.toFixed(2)+')';
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+// ── AMBIENT PETAL PARTICLES ──
+(function(){
+  var cv=document.getElementById('particle-canvas');
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  window.addEventListener('resize',function(){cv.width=window.innerWidth;cv.height=window.innerHeight});
+  var ctx=cv.getContext('2d');
+  var pts=[];
+  var colors=['rgba(181,98,106,','rgba(232,160,168,','rgba(212,136,154,','rgba(240,192,200,'];
+  for(var i=0;i<50;i++)pts.push({
+    x:Math.random()*cv.width,y:Math.random()*cv.height,
+    vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
+    r:Math.random()*2.4+.4,o:Math.random()*.3+.05,
+    c:colors[Math.floor(Math.random()*colors.length)]
+  });
+  (function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach(function(p){
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>cv.width)p.vx*=-1;
+      if(p.y<0||p.y>cv.height)p.vy*=-1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.c+p.o+')'; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+// ── SCROLL PROGRESS ──
+window.addEventListener('scroll',function(){
+  var d=document.documentElement;
+  document.getElementById('progress-bar').style.width=((d.scrollTop||document.body.scrollTop)/((d.scrollHeight||document.body.scrollHeight)-d.clientHeight)*100)+'%';
+  document.querySelectorAll('.divider-line').forEach(function(l){
+    if(l.getBoundingClientRect().top<window.innerHeight-40)l.classList.add('visible');
+  });
+});
+
+// ── PARALLAX ──
+window.addEventListener('scroll',function(){
+  var s=window.scrollY;
+  var h=document.getElementById('hero-text');
+  if(h)h.style.transform='translateY('+(s*.3)+'px)';
+  var m=document.getElementById('mosque-svg');
+  if(m)m.style.transform='translateX(-50%) translateY('+(s*.08)+'px)';
+});
+
+// ── LANTERN SWAY ──
+function swayLanterns(){
+  var t=Date.now();
+  ['l1','l2','l3','l4'].forEach(function(id,i){
+    var el=document.getElementById(id);
+    if(el){
+      var sway=Math.sin(t/1000+i*1.4)*10;
+      var drift=window.scrollY*(0.05+i*.018);
+      el.style.transform='translateY('+drift+'px) rotate('+sway+'deg)';
+    }
+  });
+  requestAnimationFrame(swayLanterns);
+}
+swayLanterns();
+
+// ── REVEAL ──
+function checkReveal(){
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(function(el){
+    if(el.getBoundingClientRect().top<window.innerHeight-50)el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll',checkReveal);
+window.addEventListener('load',function(){setTimeout(checkReveal,2600)});
+
+// ── COUNTDOWN ──
+function pad(n){return n<10?'0'+n:''+n}
+function updateCountdown(){
+  var diff=new Date('2026-05-24T10:00:00')-new Date();
+  if(diff<=0){['cnt-d','cnt-h','cnt-m','cnt-s'].forEach(function(id){document.getElementById(id).textContent='00'});return;}
+  var d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000);
+  var m=Math.floor((diff%3600000)/60000),sec=Math.floor((diff%60000)/1000);
+  ['cnt-d','cnt-h','cnt-m','cnt-s'].forEach(function(id,i){
+    var el=document.getElementById(id),val=pad([d,h,m,sec][i]);
+    if(el.textContent!==val){el.textContent=val;el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');setTimeout(function(){el.classList.remove('flip')},220);}
+  });
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+
+
+// — NASHEED —
+var nasheedOn = false;
+
+function setNasheedButton(isPlaying){
+  var btn = document.getElementById('music-btn');
+  if(!btn) return;
+
+  if(isPlaying){
+    btn.textContent = '⏸ Stop';
+    btn.style.borderColor = 'rgba(181,98,106,.9)';
+    btn.style.boxShadow = '0 0 20px rgba(181,98,106,.35)';
+  } else {
+    btn.textContent = '♪ Nasheed';
+    btn.style.borderColor = '';
+    btn.style.boxShadow = '';
+  }
+}
+
+function playNasheed(){
+  var audio = document.getElementById('nasheed-player');
+  if(!audio) return;
+
+  audio.play().then(function(){
+    nasheedOn = true;
+    setNasheedButton(true);
+  }).catch(function(){
+    nasheedOn = false;
+    setNasheedButton(false);
+  });
+}
+
+function toggleNasheed(){
+  var audio = document.getElementById('nasheed-player');
+  if(!audio) return;
+
+  if(audio.paused){
+    playNasheed();
+  } else {
+    audio.pause();
+    nasheedOn = false;
+    setNasheedButton(false);
+  }
+}
+
+// ── ROSE CURSOR TRAIL ──
+document.addEventListener('mousemove',function(e){
+  if(Math.random()>.62)return;
+  var dot=document.createElement('div');
+  dot.className='cursor-dot';
+  var sz=Math.random()*5+2;
+  var colors=['#B5626A','#E8A0A8','#D4889A','#F0C0C8'];
+  dot.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;width:'+sz+'px;height:'+sz+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';opacity:'+(Math.random()*.8+.2);
+  document.body.appendChild(dot);
+  setTimeout(function(){dot.remove()},900);
+});
+
+// ── CLICK PETAL BURST ──
+document.addEventListener('click',function(e){
+  var colors=['#B5626A','#E8A0A8','#D4889A','#F0C0C8','#C97080'];
+  for(var i=0;i<10;i++){
+    var sp=document.createElement('div');
+    var angle=i*(Math.PI*2/10);
+    var dist=25+Math.random()*35;
+    var sz=Math.random()*7+4;
+    sp.style.cssText='position:fixed;left:'+e.clientX+'px;top:'+e.clientY+'px;width:'+sz+'px;height:'+(sz*1.5)+'px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:'+colors[Math.floor(Math.random()*colors.length)]+';pointer-events:none;z-index:9990;transform-origin:center;opacity:1;transform:translate(-50%,-50%)';
+    document.body.appendChild(sp);
+    var dx=Math.cos(angle)*dist,dy=Math.sin(angle)*dist;
+    var rot=Math.random()*360;
+    (function(el,dx,dy,rot){
+      var start=null;
+      function frame(ts){
+        if(!start)start=ts;
+        var p=(ts-start)/700; if(p>=1){el.remove();return;}
+        el.style.opacity=1-p;
+        el.style.transform='translate(calc(-50% + '+dx*p+'px),calc(-50% + '+dy*p+'px)) rotate('+(rot*p)+'deg) scale('+(1-p*.6)+')';
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })(sp,dx,dy,rot);
+  }
+});
+// Auto play after the first user tap/click anywhere on the page
+// Mobile browsers block sound until the guest interacts with the page.
+document.addEventListener('click', function () {
+  var audio = document.getElementById('nasheed-player');
+  if(!audio || !audio.paused) return;
+
+  audio.volume = 0;
+  audio.play().then(function(){
+    nasheedOn = true;
+    setNasheedButton(true);
+
+    // smooth fade-in
+    var fade = setInterval(function(){
+      if(audio.volume < 0.95){
+        audio.volume = Math.min(1, audio.volume + 0.1);
+      } else {
+        audio.volume = 1;
+        clearInterval(fade);
+      }
+    }, 200);
+  }).catch(function(){});
+}, { once: true });
+</script>
+</body>
+</html>
